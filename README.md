@@ -25,8 +25,8 @@ File desain: [design/hadirku-mobile.figcraft](design/hadirku-mobile.figcraft). B
 | Konfirmasi absen masuk | Peta radius kantor, jarak, waktu server, pilihan WFO atau WFH | `GET /office` |
 | Absen masuk tercatat | Ilustrasi berhasil, mode kerja, status terlambat, jam pulang paling cepat | `POST /attendance/check-in` |
 | Di luar radius | Jarak ke kantor dan pilihan berikutnya bila absen WFO ditolak | `POST /attendance/check-in` |
-| Riwayat | Presensi per periode cut-off | `GET /attendance`, `GET /recap` |
-| Pengajuan | Izin milik sendiri dan lembur yang diajukan atasan | `GET /submissions` |
+| Riwayat | Presensi satu periode cut-off, saring terlambat, izin, atau lembur | `GET /recap` |
+| Pengajuan | Izin milik sendiri dan lembur yang diajukan atasan; cari, saring, muat saat digulir | `GET /submissions?scope=mine` |
 | Ajukan izin | Jenis izin, tanggal, alasan, lampiran, urutan persetujuan | `POST /submissions`, `POST /uploads` |
 | Detail pengajuan | Tahap persetujuan, batalkan | `GET /submissions/{id}/approvals` |
 | Profil | Atasan langsung, kantor, ganti sandi | `GET /me`, `PUT /me/password` |
@@ -40,9 +40,14 @@ Tab **Persetujuan** muncul bila akun punya anggota tim (`GET /team` tidak kosong
 | Layar | Isi | Endpoint |
 | --- | --- | --- |
 | Beranda tim | Kehadiran anggota langsung dan pengajuan yang menunggu | `GET /team`, `GET /approvals` |
-| Ajukan lembur | Pilih anggota tim langsung atau diri sendiri | `POST /submissions` dengan `user_id` |
-| Persetujuan | Pengajuan yang menunggu persetujuan Anda | `GET /approvals` |
+| Ajukan lembur | Anggota terpilih, tanggal, jam, alasan; satu pengajuan per anggota | `POST /submissions` dengan `user_id` |
+| Pilih anggota | Cari nama atau username, saring status hari ini, pilih semua hasil, muat 20 berikutnya saat digulir | `GET /team?q=&state=&limit=20&offset=` |
+| Persetujuan | Pengajuan yang menunggu Anda; cari, saring jenis, muat saat digulir | `GET /approvals` |
 | Detail persetujuan | Setujui dan teruskan, atau tolak | `POST /submissions/{id}/decision` |
+
+## Daftar panjang
+
+Daftar yang bisa bertambah banyak (pengajuan, persetujuan, anggota tim) dimuat 20 baris sekaligus. Saat pengguna menggulir dekat ujung daftar, aplikasi meminta halaman berikutnya dengan `offset` = jumlah baris yang sudah ada, dan berhenti saat jumlahnya sama dengan `total` dari API. Pencarian dikirim ke server 300 ms setelah pengguna berhenti mengetik, lalu daftar mulai lagi dari baris pertama. Pilihan anggota tetap tersimpan walaupun kata kuncinya berganti. Riwayat cukup dibatasi satu periode cut-off (paling banyak 31 hari), jadi tidak perlu dimuat bertahap.
 
 ## Aturan pengajuan
 
