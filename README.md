@@ -1,0 +1,60 @@
+<p align="center">
+  <img src="assets/brand/hadirku.png" width="96" height="96" alt="Logo Hadirku">
+</p>
+
+# Hadirku Mobile
+
+Hadirku Mobile adalah aplikasi Flutter untuk semua karyawan. Dari ponsel, karyawan absen masuk dan pulang, mengajukan izin, dan melihat riwayat. Atasan juga memakai aplikasi ini untuk mengajukan lembur anggota timnya dan menyetujui pengajuan secara berjenjang. Data berasal dari [Hadirku API](https://github.com/aribrilliantsyah/hadirku-api).
+
+> Status: desain selesai, layar aplikasi belum dibangun. Proyek Flutter berisi tema merek dan satu layar awal.
+
+## Desain
+
+File desain: [design/hadirku-mobile.figcraft](design/hadirku-mobile.figcraft). Buka dengan FigCraft. Arah visual, warna, dan huruf dijelaskan di [design/DESIGN.md](design/DESIGN.md).
+
+### Semua karyawan
+
+![Masuk, beranda, absen tercatat, di luar radius, sudah masuk](design/preview-karyawan-1.png)
+
+![Riwayat, pengajuan, ajukan izin, detail pengajuan, profil](design/preview-karyawan-2.png)
+
+| Layar | Isi | Endpoint |
+| --- | --- | --- |
+| Masuk | Username, sandi, akun terikat satu ponsel | `POST /auth/login` |
+| Beranda | Jam server, jarak ke kantor, absen masuk dan pulang, sisa cuti | `GET /attendance/today`, `GET /dashboard` |
+| Di luar radius | Jarak dan langkah berikutnya bila absen WFO ditolak | `POST /attendance/check-in` |
+| Riwayat | Presensi per periode cut-off | `GET /attendance`, `GET /recap` |
+| Pengajuan | Izin milik sendiri dan lembur yang diajukan atasan | `GET /submissions` |
+| Ajukan izin | Jenis izin, tanggal, alasan, lampiran, rantai penyetuju | `POST /submissions`, `POST /uploads` |
+| Detail pengajuan | Langkah persetujuan berurutan, batalkan | `GET /submissions/{id}/approvals` |
+| Profil | Atasan langsung, kantor, ganti sandi | `GET /me`, `PUT /me/password` |
+
+### Hanya atasan
+
+Tab **Persetujuan** muncul bila akun punya anggota tim (`GET /team` tidak kosong).
+
+![Beranda tim, ajukan lembur, antrean, detail persetujuan](design/preview-atasan.png)
+
+| Layar | Isi | Endpoint |
+| --- | --- | --- |
+| Beranda tim | Kehadiran anggota langsung dan pengajuan yang menunggu | `GET /team`, `GET /approvals` |
+| Ajukan lembur | Pilih anggota tim langsung atau diri sendiri | `POST /submissions` dengan `user_id` |
+| Persetujuan | Antrean pengajuan yang menunggu giliran Anda | `GET /approvals` |
+| Detail persetujuan | Setujui dan teruskan, atau tolak | `POST /submissions/{id}/decision` |
+
+## Aturan pengajuan
+
+- Izin (sakit, cuti, acara keluarga) diajukan karyawan sendiri.
+- Lembur karyawan yang punya atasan diajukan atasan langsungnya. Atasan dan karyawan tanpa atasan mengajukan lembur sendiri.
+- Persetujuan naik ke setiap atasan, lalu ke HRD puncak. Penolakan di langkah mana pun menutup pengajuan.
+
+## Menjalankan
+
+Siapkan Flutter 3.44 atau lebih baru.
+
+```sh
+flutter pub get
+flutter run
+```
+
+Ikon memakai [Lucide](https://lucide.dev). Huruf memakai Plus Jakarta Sans; tambahkan berkas fontnya ke `pubspec.yaml` saat layar dibangun.
