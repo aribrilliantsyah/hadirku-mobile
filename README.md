@@ -14,7 +14,7 @@ File desain: [design/hadirku-mobile.figcraft](design/hadirku-mobile.figcraft). B
 
 ### Semua karyawan
 
-![Masuk, beranda, absen tercatat, di luar radius, sudah masuk](design/preview-karyawan-1.png)
+![Masuk, beranda, konfirmasi absen, absen tercatat, di luar radius, sudah masuk](design/preview-karyawan-1.png)
 
 ![Riwayat, pengajuan, ajukan izin, detail pengajuan, profil](design/preview-karyawan-2.png)
 
@@ -22,6 +22,8 @@ File desain: [design/hadirku-mobile.figcraft](design/hadirku-mobile.figcraft). B
 | --- | --- | --- |
 | Masuk | Username, sandi, satu akun untuk satu ponsel | `POST /auth/login` |
 | Beranda | Jam server, jarak ke kantor, absen masuk dan pulang, jatah cuti | `GET /attendance/today`, `GET /dashboard` |
+| Konfirmasi absen masuk | Peta radius kantor, jarak, waktu server, pilihan WFO atau WFH | `GET /office` |
+| Absen masuk tercatat | Ilustrasi berhasil, mode kerja, status terlambat, jam pulang paling cepat | `POST /attendance/check-in` |
 | Di luar radius | Jarak ke kantor dan pilihan berikutnya bila absen WFO ditolak | `POST /attendance/check-in` |
 | Riwayat | Presensi per periode cut-off | `GET /attendance`, `GET /recap` |
 | Pengajuan | Izin milik sendiri dan lembur yang diajukan atasan | `GET /submissions` |
