@@ -64,4 +64,4 @@ flutter pub get
 flutter run
 ```
 
-Ikon memakai [Lucide](https://lucide.dev). Huruf memakai Plus Jakarta Sans; tambahkan berkas fontnya ke `pubspec.yaml` saat layar dibangun.
+Ikon memakai [Lucide](https://lucide.dev). Huruf memakai Figtree; tambahkan berkas fontnya ke `pubspec.yaml` saat layar dibangun.

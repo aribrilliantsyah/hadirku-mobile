@@ -13,13 +13,20 @@ Pembacaan: aplikasi presensi karyawan kantor di Indonesia (mobile, dipakai sekal
 | Merah | #B4232B / #FBE5E6 | Hanya galat dan "belum absen". |
 
 ## Huruf
-Plus Jakarta Sans, satu keluarga. Dirancang untuk Jakarta oleh Tokotype; bentuknya membulat seperti wordmark Hadirku. Skala: 12, 14, 16, 21, 24, 36, 48. Bobot: Regular untuk isi, SemiBold untuk label, ExtraBold untuk jam dan judul. Tanpa huruf kapital semua, tanpa label kecil di atas judul.
+Figtree, satu keluarga. Lebar hurufnya lebih lega dari Plus Jakarta Sans sehingga teks 12–14 tetap terbaca di layar kecil. Skala: 12, 13, 14, 15, 18, 22, 28, 48. Bobot: Regular untuk isi, SemiBold untuk label dan nilai, Bold untuk judul dan jam. Tanpa huruf kapital semua, tanpa label kecil di atas judul.
+
+## Ukuran dan spasi
+- Tepi layar 24, jarak antarbagian 16 (12 di layar formulir).
+- Kartu: padding 16, radius 14, garis 1. Baris daftar: padding 14, ikon 20 dalam kotak 40 radius 10.
+- Tombol: tinggi 44, padding 12×20, radius 10. Chip status: padding 4×10, radius 6.
+- Avatar profil 56, avatar daftar 40.
+- Bar navigasi bawah: ikon 24, label 12, tanpa latar bulat pada menu aktif. Menu aktif cukup ditandai warna biru dan label SemiBold.
 
 ## Motif
 Batang membulat pada huruf H di logo menjadi bilah jam kerja: pil horizontal 08.00 sampai 17.00 dengan penanda jam sekarang. Muncul di beranda mobile dan di baris karyawan dashboard. Centang logo hanya dipakai saat absen berhasil.
 
 ## Tata letak
-- Mobile: panel biru penuh di atas (satu titik fokus: jam dan tombol absen), lembar putih di bawahnya. Rata kiri.
+- Mobile: kartu absen biru di atas (satu titik fokus: jam dan tombol absen), isi lain di bawahnya. Rata kiri.
 - Dashboard: sidebar memakai wordmark; halaman disusun dari keputusan yang diambil (siapa yang perlu dihubungi, pengajuan mana yang diputuskan), bukan baris kartu statistik.
 
 ## Keputusan yang direvisi dari draf pertama

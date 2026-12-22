@@ -33,7 +33,7 @@ class HadirkuApp extends StatelessWidget {
           error: HadirkuColors.error,
         ),
         scaffoldBackgroundColor: HadirkuColors.mist,
-        fontFamily: 'Plus Jakarta Sans',
+        fontFamily: 'Figtree',
       ),
       home: const StartScreen(),
     );
